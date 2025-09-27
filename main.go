@@ -31,6 +31,7 @@ func main() {
 		mu:                 &sync.Mutex{},
 		concurrencyControl: make(chan struct{}, 10),
 		wg:                 &sync.WaitGroup{},
+		maxPages:           100,
 	}
 
 	cfg.wg.Go(func() {

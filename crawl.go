@@ -7,6 +7,10 @@ import (
 )
 
 func (cfg *config) crawlPage(rawCurrentURL string) {
+	if cfg.reachedMaxPages() {
+		return
+	}
+	
 	currentURL, err := url.Parse(rawCurrentURL)
 	if err != nil {
 		log.Printf("Error parsing URL %s: %v", rawCurrentURL, err)
