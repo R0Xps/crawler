@@ -14,3 +14,19 @@ func getH1FromHTML(html string) string {
 	h1 := doc.Find("h1").First().Text()
 	return strings.TrimSpace(h1)
 }
+
+func getFirstParagraphFromHTML(html string) string {
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(html))
+	if err != nil {
+		return ""
+	}
+
+	p := ""
+
+	if mainTag := doc.Find("main"); mainTag.Length() > 0 {
+		p = mainTag.Find("p").First().Text()
+	} else {
+		p = doc.Find("p").First().Text()
+	}
+	return strings.TrimSpace(p)
+}
