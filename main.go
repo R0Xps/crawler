@@ -51,8 +51,8 @@ func main() {
 		<-cfg.concurrencyControl
 	})
 	cfg.wg.Wait()
-	fmt.Println("Seen pages:")
-	for k, v := range cfg.pages {
-		fmt.Printf("- %s: %+v\n", k, v)
+	err = writeCSVReport(cfg.pages, "report.csv")
+	if err != nil {
+		log.Fatal("failed to write csv report:", err)
 	}
 }
